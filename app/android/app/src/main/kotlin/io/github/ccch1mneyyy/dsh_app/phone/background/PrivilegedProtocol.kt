@@ -21,7 +21,7 @@ object Proto {
     const val OP_REPLAY_NAVIGATION = "replayNavigation"
     const val NAVIGATION = "navigation"
     // A running service whose revision differs is refused at connect and replaced (see the starters).
-    const val REVISION = "dsh-vdisplay-12"
+    const val REVISION = "dsh-vdisplay-13"
 
     // request keys
     const val OP = "op"
@@ -190,10 +190,29 @@ object Proto {
     const val IME_PID = "imePid"
     const val IME_REQUESTED_AT = "imeRequestedAt"
 
-    /** 自动恢复无障碍: grants [APP_PACKAGE] WRITE_SECURE_SETTINGS in [USER]; nothing else is grantable. */
+    /**
+     * 自动恢复无障碍: grants [APP_PACKAGE] WRITE_SECURE_SETTINGS in [USER]; nothing else is grantable.
+     */
     const val OP_GRANT_SECURE_SETTINGS = "grantSecureSettings"
     const val USER = "user"
     const val APP_PACKAGE = BuildConfig.APPLICATION_ID
+
+    /**
+     * Root 命令：唯一与虚拟屏无关的 op。以 root 执行任意 `sh -c` 命令；
+     * 权限边界只有 App 侧的独立开关（默认关闭），目标端不再逐条审核。
+     */
+    const val OP_EXEC = "exec"
+    const val EXEC_VERSION = "execVersion"
+    const val EXEC_PROTOCOL_VERSION = 1
+    const val EXEC_COMMAND = "execCommand"
+    const val EXEC_TIMEOUT_MS = "execTimeoutMs"
+    // response keys
+    const val EXEC_UID = "execUid"
+    const val EXEC_EXIT = "execExit"
+    const val EXEC_STDOUT = "execStdout"
+    const val EXEC_STDERR = "execStderr"
+    const val EXEC_TRUNCATED = "execTruncated"
+    const val EXEC_TIMED_OUT = "execTimedOut"
 
     const val INJECT_OK = "injectOk"
     /** Gate only, with INJECT_OK false: the failing injection's [ERROR] code. Older cores omit it. */
@@ -317,6 +336,12 @@ object Reasons {
         "identityChanged" -> "特权通道身份已改变，请重新开始任务"
         // l10n:keep privileged protocol
         "permissionRequired", "channelDisabled" -> "不打扰模式未启用或授权已撤销"
+        // l10n:keep privileged protocol
+        "execNotRoot" -> "特权通道身份不是 root，命令未执行"
+        // l10n:keep privileged protocol
+        "execUnsupported" -> "特权端版本不支持 root 命令，请关闭并显式重新连接后再试"
+        // l10n:keep privileged protocol
+        "execUnavailable" -> "命令无法启动，未执行；检查该命令是否存在"
         // l10n:keep privileged protocol
         "systemOperationDenied" -> "系统拒绝了后台屏操作"
         // l10n:keep privileged protocol

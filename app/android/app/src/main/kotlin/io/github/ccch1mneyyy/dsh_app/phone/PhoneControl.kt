@@ -30,6 +30,7 @@ import io.github.ccch1mneyyy.dsh_app.phone.a11y.PhoneA11yService
 import io.github.ccch1mneyyy.dsh_app.phone.background.HandoffMoveState
 import io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundControl
 import io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundPreview
+import io.github.ccch1mneyyy.dsh_app.phone.background.PhoneRootPort
 import io.github.ccch1mneyyy.dsh_app.phone.background.SecureSettingsGrant
 import io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillReplayApps
 import io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillReplaySelections
@@ -1421,6 +1422,8 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
     override fun androidShell(): PhoneShellExecutor = PhoneShellExecutor { ownerId, command, timeoutMs, live, confirm ->
         shell.execute(ownerId, command, timeoutMs, live, confirm)
     }
+
+    override fun rootShell(): PhoneRootPort = background.rootShell
 
     override fun zone(): ZoneId = ZoneId.systemDefault()
 

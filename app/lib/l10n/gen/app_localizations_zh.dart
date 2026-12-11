@@ -20495,6 +20495,82 @@ class L10nZh extends L10n {
   String get askAiQuestionRemote => '怎么连接自己的电脑或服务器？和用本机有什么不同？';
 
   @override
+  String get rootShellTitle => 'Root 命令';
+
+  @override
+  String get rootShellEntryHint => '让 Agent 以 root 执行任意命令，默认关闭';
+
+  @override
+  String get rootShellIntro => '通道在连接 root 后可用。开启开关后，Agent 可以以 root 直接执行任意 shell 命令，不再逐次确认；请只在明确需要时开启。';
+
+  @override
+  String get rootShellEnable => '允许 Agent 使用 root 命令';
+
+  @override
+  String get rootShellEnableHint =>
+      '独立开关，不随不打扰模式、屏幕免确认或 Android Shell 联动。\n\n开启后命令以 root 身份直接执行，拥有完整权限（可修改任意应用、系统设置与文件）；关闭后立即停止新的 root 命令。';
+
+  @override
+  String get rootShellRiskTitle => '允许 Agent 以 root 执行命令？';
+
+  @override
+  String get rootShellRiskBody =>
+      'root 权限可改写任意应用、系统设置与共享文件，超出屏幕应用名单的保护范围。\n\n开启后不再有逐次确认与命令白名单，Agent 可执行任意命令；请只在明确需要时开启，用完再关闭。';
+
+  @override
+  String get rootShellRiskAction => '允许 Root 命令';
+
+  @override
+  String get rootShellNeedRoot => 'root 通道未连接：先在不打扰模式里连接 root。';
+
+  @override
+  String get rootShellMasterOff => '先在上一页打开「手机操控」。';
+
+  @override
+  String get rootShellStatus => '通道状态';
+
+  @override
+  String get rootShellReady => '已连接';
+
+  @override
+  String rootShellErrorCode(String code) {
+    return '错误码：$code';
+  }
+
+  @override
+  String get rootShellErrorDisabled => 'Root 命令已关闭。';
+
+  @override
+  String get rootShellErrorLocked => '手机已锁定，请解锁后重试。';
+
+  @override
+  String get rootShellErrorStopped => '本轮已结束或暂停，请重新开启后再试。';
+
+  @override
+  String get rootShellErrorRootUnavailable => 'root 通道未连接，命令未执行。';
+
+  @override
+  String get rootShellErrorRootDisconnected => 'root 通道已断开，命令未执行。';
+
+  @override
+  String get rootShellErrorCancelled => '操作已取消。';
+
+  @override
+  String get rootShellErrorInvalidArguments => '命令格式不对，或超出长度限制。';
+
+  @override
+  String get rootShellErrorNativeUnavailable => '此构建的 root 命令原生模块不可用。';
+
+  @override
+  String get rootShellErrorInvalidResponse => '没有收到有效的原生状态，请刷新或更新 App。';
+
+  @override
+  String get rootShellErrorUnknown => '未能确认操作结果。先核实结果；已派发的命令不要自动重试。';
+
+  @override
+  String get rootShellErrorTimedOut => '命令超时，先核实结果，不要自动重试。';
+
+  @override
   String get phoneRuntimeUpgradeBase => '新引擎和现有 Linux 环境可能不兼容，更新已暂停，原有环境和工具都完好。\n\n请先完整备份再联系维护者迁移，千万别直接重置或卸载 App。';
 
   @override

@@ -44,11 +44,18 @@ internal class PrivilegedDisplayHost(private val context: Context) {
     private val trees = PrivilegedTreeAccess(context)
     private val legacy = PrivilegedDisplayCore(context, trees)
     private val scopes = OwnerScopes<PrivilegedDisplayCore, HostedRelease>()
+    private val exec = PrivilegedExec()
 
     fun handle(request: Bundle): Bundle {
         val op = request.get(Proto.OP) as? String ?: return failure("invalidArguments")
         if (op == Proto.OP_PROBE) return legacy.handle(request).apply {
             if (get(Proto.OK) == true) { putInt(Proto.OWNER_SCOPE_VERSION, 1); putInt(Proto.SCOPE_LIMIT, 3) }
+        }
+        if (op == Proto.OP_EXEC) {
+            // 全局 op：不碰树，也不接受 owner 归属（那是虚拟屏资源的语义）。
+            if (request.getInt(Proto.OWNER_SCOPE_VERSION, 0) != 0) return failure("invalidArguments")
+            scopes.enterGlobal()?.let { return failure(it) }
+            return try { exec.handle(request) } finally { scopes.leaveGlobal() }
         }
         if (op == Proto.OP_DESTROY || op == Proto.OP_GRANT_SECURE_SETTINGS) {
             scopes.enterGlobal()?.let { return failure(it) }

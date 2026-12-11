@@ -37680,6 +37680,150 @@ abstract class L10n {
   /// **'怎么连接自己的电脑或服务器？和用本机有什么不同？'**
   String get askAiQuestionRemote;
 
+  /// No description provided for @rootShellTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'Root 命令'**
+  String get rootShellTitle;
+
+  /// No description provided for @rootShellEntryHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'让 Agent 以 root 执行任意命令，默认关闭'**
+  String get rootShellEntryHint;
+
+  /// No description provided for @rootShellIntro.
+  ///
+  /// In zh, this message translates to:
+  /// **'通道在连接 root 后可用。开启开关后，Agent 可以以 root 直接执行任意 shell 命令，不再逐次确认；请只在明确需要时开启。'**
+  String get rootShellIntro;
+
+  /// No description provided for @rootShellEnable.
+  ///
+  /// In zh, this message translates to:
+  /// **'允许 Agent 使用 root 命令'**
+  String get rootShellEnable;
+
+  /// No description provided for @rootShellEnableHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'独立开关，不随不打扰模式、屏幕免确认或 Android Shell 联动。\n\n开启后命令以 root 身份直接执行，拥有完整权限（可修改任意应用、系统设置与文件）；关闭后立即停止新的 root 命令。'**
+  String get rootShellEnableHint;
+
+  /// No description provided for @rootShellRiskTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'允许 Agent 以 root 执行命令？'**
+  String get rootShellRiskTitle;
+
+  /// No description provided for @rootShellRiskBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'root 权限可改写任意应用、系统设置与共享文件，超出屏幕应用名单的保护范围。\n\n开启后不再有逐次确认与命令白名单，Agent 可执行任意命令；请只在明确需要时开启，用完再关闭。'**
+  String get rootShellRiskBody;
+
+  /// No description provided for @rootShellRiskAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'允许 Root 命令'**
+  String get rootShellRiskAction;
+
+  /// No description provided for @rootShellNeedRoot.
+  ///
+  /// In zh, this message translates to:
+  /// **'root 通道未连接：先在不打扰模式里连接 root。'**
+  String get rootShellNeedRoot;
+
+  /// No description provided for @rootShellMasterOff.
+  ///
+  /// In zh, this message translates to:
+  /// **'先在上一页打开「手机操控」。'**
+  String get rootShellMasterOff;
+
+  /// No description provided for @rootShellStatus.
+  ///
+  /// In zh, this message translates to:
+  /// **'通道状态'**
+  String get rootShellStatus;
+
+  /// No description provided for @rootShellReady.
+  ///
+  /// In zh, this message translates to:
+  /// **'已连接'**
+  String get rootShellReady;
+
+  /// No description provided for @rootShellErrorCode.
+  ///
+  /// In zh, this message translates to:
+  /// **'错误码：{code}'**
+  String rootShellErrorCode(String code);
+
+  /// No description provided for @rootShellErrorDisabled.
+  ///
+  /// In zh, this message translates to:
+  /// **'Root 命令已关闭。'**
+  String get rootShellErrorDisabled;
+
+  /// No description provided for @rootShellErrorLocked.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机已锁定，请解锁后重试。'**
+  String get rootShellErrorLocked;
+
+  /// No description provided for @rootShellErrorStopped.
+  ///
+  /// In zh, this message translates to:
+  /// **'本轮已结束或暂停，请重新开启后再试。'**
+  String get rootShellErrorStopped;
+
+  /// No description provided for @rootShellErrorRootUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'root 通道未连接，命令未执行。'**
+  String get rootShellErrorRootUnavailable;
+
+  /// No description provided for @rootShellErrorRootDisconnected.
+  ///
+  /// In zh, this message translates to:
+  /// **'root 通道已断开，命令未执行。'**
+  String get rootShellErrorRootDisconnected;
+
+  /// No description provided for @rootShellErrorCancelled.
+  ///
+  /// In zh, this message translates to:
+  /// **'操作已取消。'**
+  String get rootShellErrorCancelled;
+
+  /// No description provided for @rootShellErrorInvalidArguments.
+  ///
+  /// In zh, this message translates to:
+  /// **'命令格式不对，或超出长度限制。'**
+  String get rootShellErrorInvalidArguments;
+
+  /// No description provided for @rootShellErrorNativeUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'此构建的 root 命令原生模块不可用。'**
+  String get rootShellErrorNativeUnavailable;
+
+  /// No description provided for @rootShellErrorInvalidResponse.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有收到有效的原生状态，请刷新或更新 App。'**
+  String get rootShellErrorInvalidResponse;
+
+  /// No description provided for @rootShellErrorUnknown.
+  ///
+  /// In zh, this message translates to:
+  /// **'未能确认操作结果。先核实结果；已派发的命令不要自动重试。'**
+  String get rootShellErrorUnknown;
+
+  /// No description provided for @rootShellErrorTimedOut.
+  ///
+  /// In zh, this message translates to:
+  /// **'命令超时，先核实结果，不要自动重试。'**
+  String get rootShellErrorTimedOut;
+
   /// No description provided for @phoneRuntimeUpgradeBase.
   ///
   /// In zh, this message translates to:

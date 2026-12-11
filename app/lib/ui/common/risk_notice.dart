@@ -159,6 +159,16 @@ abstract final class RiskNotices {
     action: appL10n.phonePrivilegedRootPrepare,
   );
 
+  /// 手机操控 › Root 命令: its own switch, kept off by default; the per-command
+  /// approval comes later and is not waived by screen approvals.
+  static RiskNotice get rootShell => RiskNotice(
+    id: 'phone.root-shell',
+    level: RiskLevel.high,
+    title: appL10n.rootShellRiskTitle,
+    body: appL10n.rootShellRiskBody,
+    action: appL10n.rootShellRiskAction,
+  );
+
   /// 宠物 › App 外显示, before the trip to 「显示在其他应用上层」.
   static RiskNotice get petOverlay => RiskNotice(
     id: 'pets.overlay-permission',

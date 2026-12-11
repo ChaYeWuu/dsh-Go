@@ -21565,6 +21565,84 @@ class L10nEn extends L10n {
       'How do I connect my own computer or server, and how is that different from this phone?';
 
   @override
+  String get rootShellTitle => 'Root commands';
+
+  @override
+  String get rootShellEntryHint => 'Let agents run arbitrary root commands, off by default';
+
+  @override
+  String get rootShellIntro =>
+      'Available once root is connected. With the switch on, agents run any shell command as root without per-call confirmation; turn it on only when you actually need it.';
+
+  @override
+  String get rootShellEnable => 'Allow agents to use root commands';
+
+  @override
+  String get rootShellEnableHint =>
+      'A separate switch; it does not follow Do-not-disturb, screen approvals or Android Shell.\n\nOnce on, commands execute as root with full privilege (any app, system setting or file can be changed); turning it off immediately stops new root commands.';
+
+  @override
+  String get rootShellRiskTitle => 'Allow agents to run root commands?';
+
+  @override
+  String get rootShellRiskBody =>
+      'Root can rewrite any app, system setting or shared file, beyond what the screen app allowlist protects.\n\nOnce on there is no per-call confirmation and no command allowlist; agents can run any command. Turn it on only when needed and off when done.';
+
+  @override
+  String get rootShellRiskAction => 'Allow root commands';
+
+  @override
+  String get rootShellNeedRoot => 'The root channel is not connected: connect root in Do-not-disturb first.';
+
+  @override
+  String get rootShellMasterOff => 'Turn on Phone control on the previous page first.';
+
+  @override
+  String get rootShellStatus => 'Channel status';
+
+  @override
+  String get rootShellReady => 'Connected';
+
+  @override
+  String rootShellErrorCode(String code) {
+    return 'Error code: $code';
+  }
+
+  @override
+  String get rootShellErrorDisabled => 'Root commands are turned off.';
+
+  @override
+  String get rootShellErrorLocked => 'The phone is locked; unlock and retry.';
+
+  @override
+  String get rootShellErrorStopped => 'This turn ended or paused; start it again.';
+
+  @override
+  String get rootShellErrorRootUnavailable => 'The root channel is not connected; the command did not run.';
+
+  @override
+  String get rootShellErrorRootDisconnected => 'The root channel disconnected; the command did not run.';
+
+  @override
+  String get rootShellErrorCancelled => 'Cancelled.';
+
+  @override
+  String get rootShellErrorInvalidArguments => 'The command is malformed or too long.';
+
+  @override
+  String get rootShellErrorNativeUnavailable => 'This build\'s root command module is unavailable.';
+
+  @override
+  String get rootShellErrorInvalidResponse => 'No valid native status was received; refresh or update the app.';
+
+  @override
+  String get rootShellErrorUnknown =>
+      'The outcome could not be confirmed. Verify before retrying; never retry a dispatched command automatically.';
+
+  @override
+  String get rootShellErrorTimedOut => 'The command timed out; verify its result first and do not retry automatically.';
+
+  @override
   String get phoneRuntimeUpgradeBase =>
       'Update paused: the new engine may not match your Linux environment. Everything you installed is intact.\n\nMake a full backup and contact the maintainer to migrate—don’t reset or uninstall the app.';
 

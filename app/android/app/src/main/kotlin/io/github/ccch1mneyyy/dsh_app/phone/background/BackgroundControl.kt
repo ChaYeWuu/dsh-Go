@@ -135,6 +135,8 @@ class BackgroundControl private constructor(context: Context) {
     }) { transportChanged("sharedApi") }
     private val adb = AdbStarter(app) { transportChanged("adb") }
     private val root = RootStarter(app) { transportChanged("root") }
+    /** root_shell 只复用已连接的 root 通道；拉起 su 仍归不打扰模式的 root 入口。 */
+    val rootShell = RootShellController(app, root::connect, root::status)
 
     private val mode: String get() = keep.mode
     @Volatile private var rootSelected = mode == "root"

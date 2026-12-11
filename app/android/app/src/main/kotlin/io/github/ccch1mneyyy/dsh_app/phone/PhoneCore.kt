@@ -1,6 +1,7 @@
 package io.github.ccch1mneyyy.dsh_app.phone
 
 import io.github.ccch1mneyyy.dsh_app.phone.background.Reasons
+import io.github.ccch1mneyyy.dsh_app.phone.background.PhoneRootPort
 import io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneTaskTrace
 import io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillReplaySelections
 import io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillOutcomes
@@ -34,6 +35,8 @@ interface PhoneEnv {
     fun backgroundUnavailable(): String
     fun system(): SystemApi
     fun androidShell(): PhoneShellExecutor? = null
+    /** root_shell 端口；独立开关已开且 root 通道在线时才非 null。 */
+    fun rootShell(): PhoneRootPort? = null
     fun uiText(): PhoneUiText = PhoneUiText.DEFAULT
     fun zone(): ZoneId
     /** Tells the person what to fix (accessibility off, …); at most once per task and kind. */
@@ -701,6 +704,7 @@ class PhoneCore(
             if (call.replay != null) return replay(call, scope, owner)
             return when (name) {
                 PhoneToolCatalog.ANDROID_SHELL -> androidShell(a, scope, owner)
+                PhoneToolCatalog.ROOT_SHELL -> rootShell(a, scope, owner)
                 PhoneToolCatalog.APPS -> apps(a, owner)
                 PhoneToolCatalog.OPEN -> if (call.runtimePlan != null)
                     runPlan(call, scope, owner, deadline, deadlineElapsedMs, legacy = true, progress = progress, systemReceipt = systemReceipt)
@@ -1714,6 +1718,16 @@ class PhoneCore(
             decision = (result["errorCode"] as? String) ?: if (failed) "failed" else "ok")
     }
 
+    private fun rootShell(a: Args, scope: SerialWorker.Scope, owner: PhoneTasks.Owner): Out {
+        val port = env.rootShell() ?: return Out(RootShell.failureText("rootUnavailable"), error = true)
+        // Arbitrary root effects cannot become an implicitly verified UI replay route.
+        skillTrace.markIncomplete(owner, PhoneTaskTrace.Gap.UNCERTAIN_RESULT)
+        val out = RootShell(port).run(a)
+        val code = try { (Json.parse(out.text) as? Map<*, *>)?.get("errorCode") as? String } catch (_: Exception) { null }
+        return Out(out.text, error = out.isError, summary = "Root Shell",
+            decision = code ?: if (out.isError) "failed" else "ok")
+    }
+
     // ── System actions ──────────────────────────────────────────────────────────────
 
     private fun apps(a: Args, owner: PhoneTasks.Owner): Out {
@@ -1786,6 +1800,10 @@ class PhoneCore(
                     Json.write(PhoneAndroidShell.failure("invalidArguments")), error = true))
                 if (env.isLocked()) return Either.Left(Out(
                     Json.write(PhoneAndroidShell.failure("locked")), error = true))
+            }
+            PhoneToolCatalog.ROOT_SHELL -> {
+                // 参数与开关在 RootShell.run 里校验；root 工具不读屏，路由也不参与。
+                if (env.isLocked()) return Either.Left(Out(RootShell.failureText("locked"), error = true))
             }
             PhoneToolCatalog.OPEN -> {
                 val appQ = a.str("app")
@@ -2211,7 +2229,7 @@ class PhoneCore(
                 listOf(PhoneScreen.MAIN, PhoneScreen.BACKGROUND) else listOf(PhoneScreen.MAIN))
             PhoneToolCatalog.SCREEN -> Either.Right(listOf(if (a.bool("background") == true) PhoneScreen.BACKGROUND else PhoneScreen.MAIN))
             // Arbitrary system commands take the main/global unknown-app lease, without reading a screen.
-            PhoneToolCatalog.INTENT, PhoneToolCatalog.ANDROID_SHELL -> Either.Right(listOf(PhoneScreen.MAIN))
+            PhoneToolCatalog.INTENT, PhoneToolCatalog.ANDROID_SHELL, PhoneToolCatalog.ROOT_SHELL -> Either.Right(listOf(PhoneScreen.MAIN))
             PhoneToolCatalog.HANDOFF -> Either.Right(if (lastScreen == PhoneScreen.BACKGROUND)
                 listOf(PhoneScreen.MAIN, PhoneScreen.BACKGROUND) else listOf(PhoneScreen.MAIN))
             PhoneToolCatalog.TAP, PhoneToolCatalog.TYPE, PhoneToolCatalog.SCROLL, PhoneToolCatalog.TAP_XY,
@@ -3233,7 +3251,7 @@ class PhoneCore(
 
         /** The call's own time, not counting waits for the person. */
         fun budgetMs(tool: String): Long = when (tool) {
-            PhoneToolCatalog.ANDROID_SHELL -> 120_000L
+            PhoneToolCatalog.ANDROID_SHELL, PhoneToolCatalog.ROOT_SHELL -> 120_000L
             PhoneToolCatalog.APPS -> 15_000L
             PhoneToolCatalog.NOTIFY, PhoneToolCatalog.CLIPBOARD -> 10_000L
             PhoneToolCatalog.OPEN, PhoneToolCatalog.INTENT -> 25_000L

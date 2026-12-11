@@ -299,6 +299,16 @@ class PhonePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
                 else async(result) { control.shell.connect(port) }
             }
             "androidShellStop" -> { control.shell.cancelAll(); result.success(true) }
+            "rootShellStatus" -> async(result, shortControl = true) { control.background.rootShell.status() }
+            "configureRootShell" -> {
+                val args = call.arguments as? Map<*, *>
+                val enabled = args?.get("enabled") as? Boolean
+                if (args?.keys != setOf("enabled") || enabled == null) {
+                    result.success(mapOf("ok" to false, "errorCode" to "invalidArguments"))
+                } else if (enabled && !control.isEnabled()) {
+                    result.success(mapOf("ok" to false, "errorCode" to "disabled"))
+                } else async(result, shortControl = true) { control.background.rootShell.configure(enabled) }
+            }
             "acknowledgeTaskInterruption" -> async(result) {
                 (call.argument<Any?>("batchToken") as? String)?.let(control::acknowledgeTaskInterruption) == true
             }

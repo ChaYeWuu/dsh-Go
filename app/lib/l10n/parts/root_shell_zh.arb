@@ -1,0 +1,33 @@
+{
+  "rootShellTitle": "Root 命令",
+  "rootShellEntryHint": "让 Agent 以 root 执行任意命令，默认关闭",
+  "rootShellIntro": "通道在连接 root 后可用。开启开关后，Agent 可以以 root 直接执行任意 shell 命令，不再逐次确认；请只在明确需要时开启。",
+  "rootShellEnable": "允许 Agent 使用 root 命令",
+  "rootShellEnableHint": "独立开关，不随不打扰模式、屏幕免确认或 Android Shell 联动。\n\n开启后命令以 root 身份直接执行，拥有完整权限（可修改任意应用、系统设置与文件）；关闭后立即停止新的 root 命令。",
+  "rootShellRiskTitle": "允许 Agent 以 root 执行命令？",
+  "rootShellRiskBody": "root 权限可改写任意应用、系统设置与共享文件，超出屏幕应用名单的保护范围。\n\n开启后不再有逐次确认与命令白名单，Agent 可执行任意命令；请只在明确需要时开启，用完再关闭。",
+  "rootShellRiskAction": "允许 Root 命令",
+  "rootShellNeedRoot": "root 通道未连接：先在不打扰模式里连接 root。",
+  "rootShellMasterOff": "先在上一页打开「手机操控」。",
+  "rootShellStatus": "通道状态",
+  "rootShellReady": "已连接",
+  "rootShellErrorCode": "错误码：{code}",
+  "@rootShellErrorCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "rootShellErrorDisabled": "Root 命令已关闭。",
+  "rootShellErrorLocked": "手机已锁定，请解锁后重试。",
+  "rootShellErrorStopped": "本轮已结束或暂停，请重新开启后再试。",
+  "rootShellErrorRootUnavailable": "root 通道未连接，命令未执行。",
+  "rootShellErrorRootDisconnected": "root 通道已断开，命令未执行。",
+  "rootShellErrorCancelled": "操作已取消。",
+  "rootShellErrorInvalidArguments": "命令格式不对，或超出长度限制。",
+  "rootShellErrorNativeUnavailable": "此构建的 root 命令原生模块不可用。",
+  "rootShellErrorInvalidResponse": "没有收到有效的原生状态，请刷新或更新 App。",
+  "rootShellErrorUnknown": "未能确认操作结果。先核实结果；已派发的命令不要自动重试。",
+  "rootShellErrorTimedOut": "命令超时，先核实结果，不要自动重试。"
+}
