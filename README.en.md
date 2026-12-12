@@ -2,6 +2,9 @@
   <a href="README.md">简体中文</a> · <b>English</b>
 </p>
 
+> **This is a fork** of [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) (AGPL-3.0), maintained at [ChaYeWuu/dsh-Go](https://github.com/ChaYeWuu/dsh-Go).
+> Difference from upstream: this fork adds a **root shell** to Phone control — an independent opt-in switch, per-command manual confirmation, auditable run history, off by default; everything else tracks upstream.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-en-dark.webp">

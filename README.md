@@ -2,6 +2,9 @@
   <b>简体中文</b> · <a href="README.en.md">English</a>
 </p>
 
+> **这是 [ChaYeWuu/dsh-Go](https://github.com/ChaYeWuu/dsh-Go) 的 fork**，基于上游 [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go)（AGPL-3.0）。
+> 与上游的区别：本 fork 给「手机操控」加了 **root shell** 能力——独立开关、逐条命令手动确认、执行记录可审计，默认关闭；其余跟随上游。
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-zh-dark.webp">
